@@ -22,7 +22,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-The editor loads its typefaces from Google Fonts and jsPDF from cdnjs, so those features require an internet connection. The stationery artwork is stored locally in `assets/stationery.svg`.
+The editor loads its typefaces from Google Fonts and jsPDF from cdnjs, so those features require an internet connection. The watercolor stationery background is stored locally in `assets/stationery-a4.webp`.
 
 ## PDF output
 
