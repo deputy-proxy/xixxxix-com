@@ -38,7 +38,7 @@
     const left = 130;
     const right = left + maxWidth;
     const top = 345;
-    const bottom = 930;
+    const bottom = 830;
     const textColor = "#493a31";
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -98,7 +98,7 @@
     const lastLines = layout.length ? layout[layout.length - 1].lines.length : 0;
     const endY = last.y + lastLines * lineHeight;
     if ($("showSignature").checked) {
-      const signatureY = Math.min(Math.max(endY + 45, top + 110), 1010);
+      const signatureY = Math.min(Math.max(endY + 45, top + 110), 890);
       ctx.fillStyle = "#8f392e";
       ctx.font = '600 30px "Caveat", cursive';
       ctx.textAlign = alignment === "center" ? "center" : "left";
