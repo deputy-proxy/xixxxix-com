@@ -1,0 +1,9 @@
+{
+  "name": "xixxxix-com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Saint Nicholas letter editor with A4 PDF export",
+  "scripts": {
+    "test": "node --check app.js"
+  }
+}
