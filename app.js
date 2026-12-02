@@ -3,7 +3,7 @@
   const canvas = $("letterCanvas");
   const ctx = canvas.getContext("2d");
   const background = new Image();
-  background.src = "assets/stationery.svg";
+  background.src = "assets/stationery-a4.webp";
   const controls = ["year", "letterText", "fontFamily", "fontSize", "textAlign", "lineSpacing", "showSignature"];
   let renderQueued = false;
 
@@ -34,11 +34,11 @@
     const lineSpacing = Number($("lineSpacing").value);
     const alignment = $("textAlign").value;
     const paragraphs = $("letterText").value.replace(/\r/g, "").split(/\n\s*\n/);
-    const maxWidth = 580;
-    const left = 130;
+    const maxWidth = 650;
+    const left = 95;
     const right = left + maxWidth;
-    const top = 345;
-    const bottom = 830;
+    const top = 255;
+    const bottom = 865;
     const textColor = "#493a31";
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -54,7 +54,7 @@
     ctx.fillStyle = "#9c7040";
     ctx.font = '600 15px "EB Garamond", Georgia, serif';
     ctx.textAlign = "center";
-    ctx.fillText("6 DECEMBRIE " + year, canvas.width / 2, 295);
+    ctx.fillText("6 DECEMBRIE " + year, canvas.width / 2, 220);
 
     let size = baseSize;
     let layout;
