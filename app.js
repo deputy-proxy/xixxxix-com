@@ -3,7 +3,9 @@
   const canvas = $("letterCanvas");
   const ctx = canvas.getContext("2d");
   const background = new Image();
-  background.src = "assets/stationery.svg";
+  background.src = "assets/stationery-a4.webp";
+  const signature = new Image();
+  signature.src = "assets/a_transparent_background_graphic_of_a_handwritten.png";
   const controls = ["year", "letterText", "fontFamily", "fontSize", "textAlign", "lineSpacing", "showSignature"];
   let renderQueued = false;
 
@@ -34,11 +36,11 @@
     const lineSpacing = Number($("lineSpacing").value);
     const alignment = $("textAlign").value;
     const paragraphs = $("letterText").value.replace(/\r/g, "").split(/\n\s*\n/);
-    const maxWidth = 580;
-    const left = 130;
+    const maxWidth = 650;
+    const left = 95;
     const right = left + maxWidth;
-    const top = 345;
-    const bottom = 830;
+    const top = 255;
+    const bottom = 865;
     const textColor = "#493a31";
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -54,7 +56,7 @@
     ctx.fillStyle = "#9c7040";
     ctx.font = '600 15px "EB Garamond", Georgia, serif';
     ctx.textAlign = "center";
-    ctx.fillText("6 DECEMBRIE " + year, canvas.width / 2, 295);
+    ctx.fillText("6 DECEMBRIE " + year, canvas.width / 2, 220);
 
     let size = baseSize;
     let layout;
@@ -97,14 +99,13 @@
     const last = layout.length ? layout[layout.length - 1] : {y: top};
     const lastLines = layout.length ? layout[layout.length - 1].lines.length : 0;
     const endY = last.y + lastLines * lineHeight;
-    if ($("showSignature").checked) {
-      const signatureY = Math.min(Math.max(endY + 45, top + 110), 890);
-      ctx.fillStyle = "#8f392e";
-      ctx.font = '600 30px "Caveat", cursive';
-      ctx.textAlign = alignment === "center" ? "center" : "left";
-      ctx.fillText("Cu drag,", alignment === "center" ? canvas.width / 2 : left, signatureY);
-      ctx.font = '700 35px "Caveat", cursive';
-      ctx.fillText("Moș Nicolae", alignment === "center" ? canvas.width / 2 : left, signatureY + 38);
+    if ($("showSignature").checked && signature.complete && signature.naturalWidth) {
+      // Leave a little more breathing room between the letter and the handwritten sign-off.
+      const signatureY = Math.min(Math.max(endY + 78, top + 145), 930);
+      const signatureWidth = 390;
+      const signatureHeight = signatureWidth * signature.naturalHeight / signature.naturalWidth;
+      const signatureX = alignment === "center" ? (canvas.width - signatureWidth) / 2 : left;
+      ctx.drawImage(signature, signatureX, signatureY, signatureWidth, signatureHeight);
     }
     ctx.restore();
     $("fontSizeValue").value = baseSize;
@@ -136,6 +137,7 @@
   controls.forEach((id) => $(id).addEventListener("input", schedulePaint));
   controls.forEach((id) => $(id).addEventListener("change", schedulePaint));
   background.addEventListener("load", schedulePaint);
+  signature.addEventListener("load", schedulePaint);
   background.addEventListener("error", () => {
     $("saveStatus").textContent = "Nu s-a putut încărca fundalul";
   });
