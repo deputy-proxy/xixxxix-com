@@ -4,6 +4,8 @@
   const ctx = canvas.getContext("2d");
   const background = new Image();
   background.src = "assets/stationery-a4.webp";
+  const signature = new Image();
+  signature.src = "assets/a_transparent_background_graphic_of_a_handwritten.png";
   const controls = ["year", "letterText", "fontFamily", "fontSize", "textAlign", "lineSpacing", "showSignature"];
   let renderQueued = false;
 
@@ -97,14 +99,13 @@
     const last = layout.length ? layout[layout.length - 1] : {y: top};
     const lastLines = layout.length ? layout[layout.length - 1].lines.length : 0;
     const endY = last.y + lastLines * lineHeight;
-    if ($("showSignature").checked) {
-      const signatureY = Math.min(Math.max(endY + 45, top + 110), 890);
-      ctx.fillStyle = "#8f392e";
-      ctx.font = '600 30px "Caveat", cursive';
-      ctx.textAlign = alignment === "center" ? "center" : "left";
-      ctx.fillText("Cu drag,", alignment === "center" ? canvas.width / 2 : left, signatureY);
-      ctx.font = '700 35px "Caveat", cursive';
-      ctx.fillText("Moș Nicolae", alignment === "center" ? canvas.width / 2 : left, signatureY + 38);
+    if ($("showSignature").checked && signature.complete && signature.naturalWidth) {
+      // Leave a little more breathing room between the letter and the handwritten sign-off.
+      const signatureY = Math.min(Math.max(endY + 78, top + 145), 930);
+      const signatureWidth = 390;
+      const signatureHeight = signatureWidth * signature.naturalHeight / signature.naturalWidth;
+      const signatureX = alignment === "center" ? (canvas.width - signatureWidth) / 2 : left;
+      ctx.drawImage(signature, signatureX, signatureY, signatureWidth, signatureHeight);
     }
     ctx.restore();
     $("fontSizeValue").value = baseSize;
@@ -136,6 +137,7 @@
   controls.forEach((id) => $(id).addEventListener("input", schedulePaint));
   controls.forEach((id) => $(id).addEventListener("change", schedulePaint));
   background.addEventListener("load", schedulePaint);
+  signature.addEventListener("load", schedulePaint);
   background.addEventListener("error", () => {
     $("saveStatus").textContent = "Nu s-a putut încărca fundalul";
   });
