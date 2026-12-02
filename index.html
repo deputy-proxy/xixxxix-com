@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee2">
+  <title>Scrisoare de la Moș Nicolae</title>
+  <meta name="description" content="Creează o scrisoare personalizată de la Moș Nicolae și export-o ca PDF A4.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Scrisoare de la Moș Nicolae, pagina principală">
+      <span class="brand-mark">✦</span>
+      <span><strong>Scrisoare de la Moș Nicolae</strong><small>O amintire pentru Ava</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="autosave" id="saveStatus">Previzualizare live</span>
+      <button class="button button-primary" id="downloadPdf" type="button"><span aria-hidden="true">↓</span> Descarcă PDF A4</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="editor-panel" aria-label="Editor scrisoare">
+      <div class="panel-heading">
+        <p class="eyebrow">SCRISOAREA TA</p>
+        <h1>Pregătește o surpriză</h1>
+        <p class="intro">Editează mesajul, alege scrisul potrivit și vezi în timp real cum va arăta scrisoarea.</p>
+      </div>
+
+      <label class="field-label" for="year">Anul</label>
+      <input class="text-input" id="year" type="number" min="2022" max="2045" value="2026">
+
+      <label class="field-label" for="letterText">Mesajul lui Moș Nicolae</label>
+      <textarea id="letterText" rows="10" spellcheck="true">Draga mea Ava,
+
+Anul acesta Stitch a venit tocmai din lumea desenelor tale preferate! Știu cât de mult îți plac poveștile, personajele și aventurile lor.
+
+Dar să-ți spun un secret: cele mai frumoase povești sunt cele pe care le trăiești chiar tu. Iar povestea ta abia începe!</textarea>
+      <p class="helper">Păstrează paragrafele separate pentru o scrisoare aerisită.</p>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="fontFamily">Font</label>
+          <select class="text-input" id="fontFamily">
+            <option value="Cormorant Garamond">Cormorant Garamond</option>
+            <option value="EB Garamond">EB Garamond</option>
+            <option value="Caveat">Caveat</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fontSize">Dimensiune</label>
+          <div class="range-wrap"><input id="fontSize" type="range" min="19" max="34" value="26"><output id="fontSizeValue">26</output></div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="textAlign">Aliniere</label>
+          <select class="text-input" id="textAlign">
+            <option value="left">La stânga</option>
+            <option value="center">Centrat</option>
+            <option value="justify">Justificat</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="lineSpacing">Spațiere</label>
+          <div class="range-wrap"><input id="lineSpacing" type="range" min="1.25" max="1.8" step="0.05" value="1.5"><output id="lineSpacingValue">1.50</output></div>
+        </div>
+      </div>
+
+      <label class="check-row"><input id="showSignature" type="checkbox" checked><span>Adaugă semnătura „Cu drag, Moș Nicolae”</span></label>
+      <div class="editor-footer">
+        <span class="tip-icon">✧</span>
+        <p>Un font caligrafic și câteva rânduri scrise din inimă fac scrisoarea să pară cu adevărat specială.</p>
+      </div>
+    </aside>
+
+    <section class="preview-panel" aria-label="Previzualizare pagină A4">
+      <div class="preview-heading">
+        <div><p class="eyebrow">PREVIZUALIZARE</p><h2>Scrisoarea ta, gata de tipărit</h2></div>
+        <span class="page-tag">A4 · PORTRET</span>
+      </div>
+      <div class="paper-stage">
+        <div class="paper" id="paper">
+          <canvas id="letterCanvas" width="840" height="1188" aria-label="Previzualizare scrisoare personalizată"></canvas>
+        </div>
+      </div>
+      <p class="preview-note">PDF-ul va fi generat în format A4, cu fundalul și textul incluse pe aceeași pagină.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
