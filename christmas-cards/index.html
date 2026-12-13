@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee2">
+  <title>Cartonașele Crăciunului în familie</title>
+  <meta name="description" content="Pregătește și tipărește cartonașele pentru tradițiile de Crăciun ale familiei.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="prompts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Cartonașele Crăciunului">
+      <span class="brand-mark">✦</span>
+      <span><strong>Crăciunul trece. Noi rămânem.</strong><small>Tradiții de familie · 2026</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="count" id="deckCount">16 cartonașe</span>
+      <button class="button button-primary" id="downloadPdf" type="button"><span aria-hidden="true">↓</span> Descarcă PDF A4</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="control-panel">
+      <p class="eyebrow">COLECȚIA DE CRĂCIUN</p>
+      <h1>Cartonașe pentru amintiri</h1>
+      <p class="intro">Alege tradiția pe care vrei să o pregătești. Fiecare colecție are propriul design, iar PDF-ul grupează mai multe cartonașe pe fiecare pagină A4.</p>
+
+      <label class="field-label" for="category">Tipul cartonașelor</label>
+      <select class="select" id="category">
+        <option value="writing">Writing prompts · Gânduri de păstrat</option>
+        <option value="photo">Photo prompts · Provocări foto</option>
+        <option value="interview">Interview prompts · Povești între noi</option>
+      </select>
+
+      <div class="deck-info" id="deckInfo"></div>
+      <div class="rule"></div>
+      <div class="print-info">
+        <span class="print-icon">✂</span>
+        <div><strong>Pregătite pentru decupat</strong><p id="layoutInfo">6 cartonașe pe o pagină A4 · portret</p></div>
+      </div>
+      <div class="print-info">
+        <span class="print-icon">✧</span>
+        <div><strong>Design dedicat</strong><p>Hârtie caldă, verde brad, roșu de Crăciun și detalii inspirate de grafica familiei.</p></div>
+      </div>
+      <div class="panel-footer">
+        <span>Crăciunul trece. Noi rămânem.</span>
+        <small>Din generație în generație, împreună.</small>
+      </div>
+    </aside>
+
+    <section class="preview-panel">
+      <div class="preview-heading">
+        <div><p class="eyebrow">PREVIZUALIZARE</p><h2 id="previewTitle">Gânduri de păstrat</h2></div>
+        <span class="page-tag">FORMAT A4</span>
+      </div>
+      <div class="preview-subtitle" id="previewSubtitle">Alege un cartonaș, apoi tipărește întreaga colecție.</div>
+      <div class="cards-grid" id="cardsGrid" aria-live="polite"></div>
+      <p class="preview-note" id="previewNote">Se vor exporta toate cele 16 cartonașe, grupate câte 6 pe pagină.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
